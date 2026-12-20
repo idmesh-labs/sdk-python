@@ -1,0 +1,100 @@
+{
+  "audience": "s2.corp",
+  "clock_skew_seconds": 0,
+  "description": "Token validation vectors shared by every idmesh SDK. The key is a public test key; never use it.",
+  "issuer": "idm:s1.corp",
+  "jwks": {
+    "keys": [
+      {
+        "alg": "EdDSA",
+        "crv": "Ed25519",
+        "kid": "k-conformance",
+        "kty": "OKP",
+        "use": "sig",
+        "x": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ"
+      }
+    ]
+  },
+  "now": 1766000000,
+  "vectors": [
+    {
+      "expect": {
+        "valid": true
+      },
+      "name": "valid",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjoxNzY2MDAzNjAwLCJpYXQiOjE3NjU5OTk5NDAsImlzcyI6ImlkbTpzMS5jb3JwIiwic3ViIjoiYWxpY2VAczEuY29ycCJ9._NwAJkcrrGfBBJ2wyVIWIzzOXT-JUjzpefgsgc2F13GMSvJ1QLK_iwQzM7nMSKvWYYK2MP8kBV1fKqZB1NoUBw"
+    },
+    {
+      "expect": {
+        "error": "expired",
+        "valid": false
+      },
+      "name": "expired",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjoxNzY1OTk2NDAwLCJpYXQiOjE3NjU5OTk5NDAsImlzcyI6ImlkbTpzMS5jb3JwIiwic3ViIjoiYWxpY2VAczEuY29ycCJ9.WlmgU-50_r54UzPSG95S5BLVJgXMmYT7pRonhHhZh5Xc-eV3OPoXurTdnHRD4jy_-0seiSVyXM0IpFkPjYLKCQ"
+    },
+    {
+      "expect": {
+        "error": "audience",
+        "valid": false
+      },
+      "name": "wrong-audience",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJvdGhlciIsImV4cCI6MTc2NjAwMzYwMCwiaWF0IjoxNzY1OTk5OTQwLCJpc3MiOiJpZG06czEuY29ycCIsInN1YiI6ImFsaWNlQHMxLmNvcnAifQ.hFNEcUUpUsS9TUeX06eqxb9-3lC5NaTiQz5OlMG28qCq3Uhh7gE5uPYGM9Z7lK4nz5MC_UeRYOKzaClYK9-nBw"
+    },
+    {
+      "expect": {
+        "error": "issuer",
+        "valid": false
+      },
+      "name": "wrong-issuer",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjoxNzY2MDAzNjAwLCJpYXQiOjE3NjU5OTk5NDAsImlzcyI6ImlkbTpldmlsIiwic3ViIjoiYWxpY2VAczEuY29ycCJ9.7ALgaMTQO9MIzv1g4Q_oynBpwE6rBybL0vaQj8LwgLZvJPNAezcHwq4tq2Iix76BJjvS2s01sg4JjxlRPXzqDQ"
+    },
+    {
+      "expect": {
+        "error": "not yet valid",
+        "valid": false
+      },
+      "name": "not-yet-valid",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjoxNzY2MDAzNjAwLCJpYXQiOjE3NjU5OTk5NDAsImlzcyI6ImlkbTpzMS5jb3JwIiwibmJmIjoxNzY2MDAzNjAwLCJzdWIiOiJhbGljZUBzMS5jb3JwIn0.DzyABMPj-PSFof3wzhRYgGtY0eq93t7P18A22028TV4ZW8yK-zJwwdMRDAQ602wH-4z-ZNulzj3AipX_NmQvDA"
+    },
+    {
+      "expect": {
+        "error": "missing exp",
+        "valid": false
+      },
+      "name": "missing-exp",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjpudWxsLCJpYXQiOjE3NjU5OTk5NDAsImlzcyI6ImlkbTpzMS5jb3JwIiwic3ViIjoiYWxpY2VAczEuY29ycCJ9.G7fEQnEVl_r755363iaBFWyiPRUloCErtGoDEZTQlA0MVk8xwZ3Snm2LTKKwqEJnOMe7X24P1cZDzCqHhPrJAA"
+    },
+    {
+      "expect": {
+        "error": "signature",
+        "valid": false
+      },
+      "name": "tampered-payload",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJpZG06czEuY29ycCIsImF1ZCI6InMyLmNvcnAiLCJzdWIiOiJtYWxsb3J5QHMxLmNvcnAiLCJleHAiOjE3NjYwMDM2MDB9._NwAJkcrrGfBBJ2wyVIWIzzOXT-JUjzpefgsgc2F13GMSvJ1QLK_iwQzM7nMSKvWYYK2MP8kBV1fKqZB1NoUBw"
+    },
+    {
+      "expect": {
+        "error": "no signing key",
+        "valid": false
+      },
+      "name": "unknown-kid",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6Im90aGVyIiwidHlwIjoiSldUIn0.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjoxNzY2MDAzNjAwLCJpYXQiOjE3NjU5OTk5NDAsImlzcyI6ImlkbTpzMS5jb3JwIiwic3ViIjoiYWxpY2VAczEuY29ycCJ9.7JR4YUgJs2Qc4_1DpP8yqo5L-fCL20g90rHj4z3eWYvcTRuzNPQx76gygPr65SJsi-s1QmfKU1qPWtYfgiapBw"
+    },
+    {
+      "expect": {
+        "error": "unsupported",
+        "valid": false
+      },
+      "name": "unsupported-alg",
+      "token": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJpZG06czEuY29ycCIsImV4cCI6MTc2NjAwMzYwMH0.c2ln"
+    },
+    {
+      "expect": {
+        "error": "future",
+        "valid": false
+      },
+      "name": "issued-in-future",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstY29uZm9ybWFuY2UiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJzMi5jb3JwIiwiZXhwIjoxNzY2MDAzNjAwLCJpYXQiOjE3NjYwMDM2MDAsImlzcyI6ImlkbTpzMS5jb3JwIiwic3ViIjoiYWxpY2VAczEuY29ycCJ9.N-_qEcv1-syV_cfQa0mrnDxzGse0gDLwyG-0GpakJgebTAye26EaQEQ01rqELP8PNBajfesa8lt1oz5WmPLHBA"
+    }
+  ]
+}
